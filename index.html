@@ -1,0 +1,357 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="fr">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <title>San Andreas Mission Tracker \'97 Tomas</title>\
+  <style>\
+    :root \{\
+      --bg: #0c0e12;\
+      --panel: #151922;\
+      --panel-2: #1d2330;\
+      --text: #f3f5f8;\
+      --muted: #9aa4b8;\
+      --grove: #2ecc71;\
+      --ballas: #a855f7;\
+      --gold: #f1c40f;\
+      --danger: #ef4444;\
+      --border: rgba(255,255,255,0.12);\
+    \}\
+    * \{ box-sizing: border-box; \}\
+    body \{\
+      margin: 0;\
+      font-family: system-ui, -apple-system, sans-serif;\
+      background: var(--bg);\
+      color: var(--text);\
+      line-height: 1.5;\
+    \}\
+    .wrap \{ max-width: 780px; margin: 0 auto; padding: 16px; \}\
+    .hud-title \{\
+      font-weight: 900;\
+      letter-spacing: 0.06em;\
+      text-transform: uppercase;\
+      margin: 0 0 8px;\
+      color: var(--gold);\
+    \}\
+    .card \{\
+      background: var(--panel);\
+      border: 1px solid var(--border);\
+      border-radius: 12px;\
+      padding: 16px;\
+      margin-bottom: 14px;\
+    \}\
+    .row \{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; \}\
+    button \{\
+      background: var(--panel-2);\
+      color: var(--text);\
+      border: 1px solid var(--border);\
+      border-radius: 8px;\
+      padding: 9px 13px;\
+      font-weight: 700;\
+      cursor: pointer;\
+    \}\
+    button.primary \{ background: var(--grove); color: #07130c; border-color: transparent; \}\
+    button.warn \{ background: var(--ballas); color: #fff; border-color: transparent; \}\
+    button.danger \{ background: var(--danger); color: #fff; border-color: transparent; \}\
+    .screen \{ display: none; \}\
+    .screen.active \{ display: block; \}\
+    .timer \{ font-size: 2rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; \}\
+    .small \{ font-size: 0.88rem; color: var(--muted); \}\
+    .badge \{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; \}\
+    .badge.grove \{ background: rgba(46,204,113,0.18); color: var(--grove); \}\
+    .badge.ballas \{ background: rgba(168,85,247,0.2); color: #d8b4fe; \}\
+    label.check \{ display: flex; gap: 8px; align-items: center; margin: 8px 0; cursor: pointer; \}\
+    input[type="number"], input[type="text"] \{\
+      background: var(--bg);\
+      color: var(--text);\
+      border: 1px solid var(--border);\
+      border-radius: 6px;\
+      padding: 6px 8px;\
+      width: 170px;\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="wrap">\
+    <div class="card">\
+      <div class="row" style="justify-content:space-between;">\
+        <div>\
+          <span class="badge grove" id="stageBadge">\'c9tape 1 / 5</span>\
+          <h1 class="hud-title" id="stageHeading">Briefing d'arriv\'e9e</h1>\
+        </div>\
+        <div class="row">\
+          <button id="btnPrev">Pr\'e9c\'e9dent</button>\
+          <button id="btnHome">Retour au d\'e9part</button>\
+          <button id="btnNext" class="primary">\'c9tape suivante</button>\
+        </div>\
+      </div>\
+      <p class="small" id="gpsStatus">GPS : en attente de validation...</p>\
+    </div>\
+\
+    <!-- Screen 0: Briefing -->\
+    <section class="screen active card" id="s0">\
+      <h2>Briefing \'97 Tomas</h2>\
+      <p><strong>Tenue :</strong> D\'e9bardeur blanc (avec couche en dessous si besoin), jean, ceinture, baskets.</p>\
+      <p><strong>\'c0 pr\'e9parer :</strong> GoPro pr\'eate \'e0 filmer, t\'e9l\'e9phone connect\'e9 \'e0 l'enceinte, affaires perso.</p>\
+      <p><strong>Point de d\'e9part :</strong> <code>45.522347800614526, 9.177420699687621</code></p>\
+      <div class="row">\
+        <button class="primary" id="btnValidateStart">J'y suis \'97 Valider &amp; lancer l'audio</button>\
+        <button id="btnCheckGps">V\'e9rifier ma position GPS</button>\
+      </div>\
+    </section>\
+\
+    <!-- Screen 1: Mission 1 -->\
+    <section class="screen card" id="s1">\
+      <span class="badge ballas">Mission 1 \'97 In the Beginning</span>\
+      <h2>WARNING : Territoire Ballas</h2>\
+      <p>Embuscade et r\'e9cup\'e9ration du sac vers le parc de calisthenics.</p>\
+      <label class="check"><input type="checkbox" /> Bracelets / embuscade en place</label>\
+      <label class="check"><input type="checkbox" /> Sac r\'e9cup\'e9r\'e9 et direction le parc de calisthenics</label>\
+    </section>\
+\
+    <!-- Screen 2: Mission 2 -->\
+    <section class="screen card" id="s2">\
+      <span class="badge grove">Mission 2 \'97 The Green Sabre</span>\
+      <h2>Trahison, entra\'eenement &amp; dance battle</h2>\
+      <p>Choisissez 1 alli\'e9 parmi les 4 amis. Objectif (2 min) : 20 pompes, 15 tractions/dips, 30 sauts group\'e9s, puis battle de danse (45 s).</p>\
+      <div class="timer" id="t2Display">02:00</div>\
+      <div class="row" style="margin:8px 0;">\
+        <button id="t2Workout" class="primary">Timer Workout (2:00)</button>\
+        <button id="t2Dance">Timer Dance (0:45)</button>\
+        <button id="t2Pause">Pause</button>\
+        <button id="t2Reset">Reset</button>\
+      </div>\
+    </section>\
+\
+    <!-- Screen 3: Mission 3 -->\
+    <section class="screen card" id="s3">\
+      <span class="badge ballas">Mission 3 \'97 Clock Ticking</span>\
+      <h2>Escorte urgente vers l'appartement</h2>\
+      <p>Regardez la vid\'e9o d'alerte et rejoignez l'appartement avant la fin du chrono (p\'e9nalit\'e9 : 10\'9620 pompes d'\'e9quipe en cas de retard).</p>\
+      <div class="timer" id="t3Display">08:00</div>\
+      <div class="row" style="margin:8px 0;">\
+        <button id="t3Start" class="primary">Lancer chrono escorte</button>\
+        <button id="t3Stop">Pause</button>\
+      </div>\
+      <div style="margin-top:10px;">\
+        <video id="m3Player" controls style="width:100%;max-height:320px;border-radius:8px;background:#000;" src="mission3.mp4"></video>\
+        <p class="small">Charger une vid\'e9o locale si besoin : <input type="file" id="vidInput" accept="video/*" /></p>\
+      </div>\
+    </section>\
+\
+    <!-- Screen 4: Mission 4 -->\
+    <section class="screen card" id="s4">\
+      <span class="badge ballas">Mission 4 \'97 End of the Line</span>\
+      <h2>L'appartement, l'enqu\'eate &amp; le twist final</h2>\
+      <p>Fouillez la pi\'e8ce, r\'e9solvez les indices avec le groupe, ouvrez le placard au bon moment et pr\'e9parez-vous au d\'e9nouement du balcon.</p>\
+      <div class="row">\
+        <button class="danger" id="btnMissionFailed">D\'e9clencher MISSION FAILED</button>\
+      </div>\
+      <p id="finalBanner" style="font-weight:900;color:var(--danger);margin-top:10px;"></p>\
+    </section>\
+\
+    <!-- Config & Media -->\
+    <div class="card">\
+      <h3 class="hud-title">R\'e9glages GPS &amp; Audio</h3>\
+      <div class="row" style="margin-bottom:8px;">\
+        <label class="small">Lat : <input type="number" step="any" id="cfgLat" value="45.522347800614526" /></label>\
+        <label class="small">Lng : <input type="number" step="any" id="cfgLng" value="9.177420699687621" /></label>\
+        <label class="small">Rayon (m) : <input type="number" id="cfgRadius" value="25" style="width:80px;" /></label>\
+      </div>\
+      <div class="row">\
+        <button id="btnTestBeep">Tester le son (Beep)</button>\
+        <span class="small">MP3 locaux attendus dans le dossier : <code>prep.mp3</code>, <code>mission1.mp3</code>, <code>chase.mp3</code>, <code>mission2.mp3</code>, <code>dance.mp3</code>, <code>mission3.mp3</code>, <code>here we go again.mp3</code></span>\
+      </div>\
+      <p class="small">Ou charger un MP3 local : <input type="file" id="audInput" accept="audio/*" /></p>\
+    </div>\
+  </div>\
+\
+  <script>\
+    const SCREENS = ["s0", "s1", "s2", "s3", "s4"];\
+    const TITLES = [\
+      "Briefing d'arriv\'e9e",\
+      "Mission 1 \'97 In the Beginning",\
+      "Mission 2 \'97 The Green Sabre",\
+      "Mission 3 \'97 Clock Ticking",\
+      "Mission 4 \'97 End of the Line"\
+    ];\
+    const TRACKS = [\
+      "prep.mp3",\
+      "mission1.mp3",\
+      "mission2.mp3",\
+      "mission3.mp3",\
+      "here we go again.mp3"\
+    ];\
+\
+    let step = 0;\
+    let audioCtx = null;\
+    const bgAudio = new Audio();\
+    bgAudio.loop = true;\
+\
+    function unlockAudio() \{\
+      if (!audioCtx) \{\
+        const Ctx = window.AudioContext || window.webkitAudioContext;\
+        if (Ctx) audioCtx = new Ctx();\
+      \}\
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();\
+    \}\
+\
+    function playBeep(freq = 660, duration = 0.25) \{\
+      unlockAudio();\
+      if (!audioCtx) return;\
+      const osc = audioCtx.createOscillator();\
+      const gain = audioCtx.createGain();\
+      osc.frequency.value = freq;\
+      gain.gain.value = 0.12;\
+      osc.connect(gain);\
+      gain.connect(audioCtx.destination);\
+      osc.start();\
+      osc.stop(audioCtx.currentTime + duration);\
+    \}\
+\
+    function playStageTrack(idx) \{\
+      const file = TRACKS[idx];\
+      if (!file) return;\
+      bgAudio.src = encodeURI(file);\
+      bgAudio.play().catch(() => playBeep(520, 0.2));\
+    \}\
+\
+    function renderStep() \{\
+      SCREENS.forEach((id, i) => \{\
+        document.getElementById(id).classList.toggle("active", i === step);\
+      \});\
+      document.getElementById("stageBadge").textContent = `\'c9tape $\{step + 1\} / $\{SCREENS.length\}`;\
+      document.getElementById("stageHeading").textContent = TITLES[step];\
+      document.getElementById("btnPrev").disabled = step === 0;\
+      document.getElementById("btnNext").disabled = step === SCREENS.length - 1;\
+    \}\
+\
+    document.getElementById("btnPrev").addEventListener("click", () => \{\
+      if (step > 0) \{ step--; renderStep(); playStageTrack(step); \}\
+    \});\
+    document.getElementById("btnNext").addEventListener("click", () => \{\
+      if (step < SCREENS.length - 1) \{ step++; renderStep(); playStageTrack(step); \}\
+    \});\
+    document.getElementById("btnHome").addEventListener("click", () => \{\
+      step = 0; renderStep(); bgAudio.pause();\
+    \});\
+    document.getElementById("btnValidateStart").addEventListener("click", () => \{\
+      unlockAudio();\
+      playBeep(740, 0.2);\
+      step = 1;\
+      renderStep();\
+      playStageTrack(step);\
+    \});\
+    document.getElementById("btnTestBeep").addEventListener("click", () => playBeep(660, 0.3));\
+\
+    document.getElementById("audInput").addEventListener("change", (e) => \{\
+      const f = e.target.files[0];\
+      if (!f) return;\
+      bgAudio.src = URL.createObjectURL(f);\
+      bgAudio.play().catch(() => \{\});\
+    \});\
+    document.getElementById("vidInput").addEventListener("change", (e) => \{\
+      const f = e.target.files[0];\
+      if (!f) return;\
+      const v = document.getElementById("m3Player");\
+      v.src = URL.createObjectURL(f);\
+      v.play().catch(() => \{\});\
+    \});\
+\
+    function haversineMeters(lat1, lon1, lat2, lon2) \{\
+      const R = 6371000;\
+      const toRad = (d) => (d * Math.PI) / 180;\
+      const dLat = toRad(lat2 - lat1);\
+      const dLon = toRad(lon2 - lon1);\
+      const a = Math.sin(dLat / 2) ** 2 +\
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;\
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));\
+    \}\
+\
+    document.getElementById("btnCheckGps").addEventListener("click", () => \{\
+      if (!navigator.geolocation) \{\
+        document.getElementById("gpsStatus").textContent = "GPS non disponible sur cet appareil.";\
+        return;\
+      \}\
+      navigator.geolocation.getCurrentPosition(\
+        (pos) => \{\
+          const targetLat = parseFloat(document.getElementById("cfgLat").value);\
+          const targetLng = parseFloat(document.getElementById("cfgLng").value);\
+          const radius = parseFloat(document.getElementById("cfgRadius").value) || 25;\
+          const dist = Math.round(haversineMeters(pos.coords.latitude, pos.coords.longitude, targetLat, targetLng));\
+          const inside = dist <= radius;\
+          document.getElementById("gpsStatus").textContent =\
+            `Distance : $\{dist\} m (rayon $\{radius\} m) \'97 $\{inside ? "DANS LA ZONE" : "HORS ZONE"\}`;\
+        \},\
+        (err) => \{\
+          document.getElementById("gpsStatus").textContent = `Erreur GPS : $\{err.message\}`;\
+        \},\
+        \{ enableHighAccuracy: true \}\
+      );\
+    \});\
+\
+    // Mission 2 countdown\
+    let t2Sec = 120;\
+    let t2Interval = null;\
+    function fmt(s) \{\
+      const m = Math.floor(s / 60).toString().padStart(2, "0");\
+      const r = (s % 60).toString().padStart(2, "0");\
+      return `$\{m\}:$\{r\}`;\
+    \}\
+    function startT2(seconds) \{\
+      clearInterval(t2Interval);\
+      t2Sec = seconds;\
+      document.getElementById("t2Display").textContent = fmt(t2Sec);\
+      t2Interval = setInterval(() => \{\
+        if (t2Sec > 0) \{\
+          t2Sec--;\
+          document.getElementById("t2Display").textContent = fmt(t2Sec);\
+        \} else \{\
+          clearInterval(t2Interval);\
+          playBeep(880, 0.45);\
+        \}\
+      \}, 1000);\
+    \}\
+    document.getElementById("t2Workout").addEventListener("click", () => startT2(120));\
+    document.getElementById("t2Dance").addEventListener("click", () => startT2(45));\
+    document.getElementById("t2Pause").addEventListener("click", () => clearInterval(t2Interval));\
+    document.getElementById("t2Reset").addEventListener("click", () => \{\
+      clearInterval(t2Interval);\
+      t2Sec = 120;\
+      document.getElementById("t2Display").textContent = fmt(t2Sec);\
+    \});\
+\
+    // Mission 3 countdown\
+    let t3Sec = 480;\
+    let t3Interval = null;\
+    document.getElementById("t3Start").addEventListener("click", () => \{\
+      clearInterval(t3Interval);\
+      t3Interval = setInterval(() => \{\
+        if (t3Sec > 0) \{\
+          t3Sec--;\
+          document.getElementById("t3Display").textContent = fmt(t3Sec);\
+        \} else \{\
+          clearInterval(t3Interval);\
+          playBeep(440, 0.5);\
+        \}\
+      \}, 1000);\
+    \});\
+    document.getElementById("t3Stop").addEventListener("click", () => clearInterval(t3Interval));\
+\
+    document.getElementById("btnMissionFailed").addEventListener("click", () => \{\
+      playBeep(330, 0.5);\
+      document.getElementById("finalBanner").textContent =\
+        "MISSION FAILED! \'97 Busted / Betrayed.";\
+    \});\
+\
+    renderStep();\
+  </script>\
+</body>\
+</html>}
