@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Game rules (stages, timings, music choice, code check) are pure functions in `src/game/logic.ts`, driven by timestamps; components only render. Why: countdowns must survive reloads and backgrounded tabs, and stay unit-testable.
+- All tweakable values (code, durations, copy, media URLs) live in `src/game/config.ts`. Why: one place to change before the event.
+- All music goes through the single shared element in `src/game/audio.ts`. Why: iOS only allows timer-started playback on an element a tap already started.
+- Progress is saved in localStorage; `?debug=1` shows stage jump / time skip / reset controls. Why: organiser testing without waiting out timers.
